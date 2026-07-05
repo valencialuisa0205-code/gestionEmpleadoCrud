@@ -1,0 +1,42 @@
+<div class="mt-5">
+  <form [formGroup]="empleadoForm" (submit)="handleSubmit()"> <!-- empleadoForm es el nombre de nuestro formulario -->
+    <div class="mb-3"><!-- handleSubmit() es el metodo que creamos pra enviar los datos  -->
+      <label for="empleadoNombre" class="form-label">Nombre</label>
+      <input type="text" class="form-control" id="empleadoNombre" aria-describedby="nombre"
+       formControlName="name" />
+       @if(nombre.invalid && nombre.touched){
+        <p>nombre requerido</p>
+      }
+      <!-- recoradar que en el formControlName debe ir la variable que colocamos al final de la instanciacion del formulario y asi mismo debe estar en la api -->
+    </div>
+    <div class="mb-3">
+      <label for="empleadoPuesto" class="form-label">Puesto</label>
+      <input type="text" class="form-control" id="empleadoPuesto" aria-describedby="puesto"
+        formControlName="position" />
+        @if (puesto.invalid && puesto.touched) {
+              <p>Puesto requerido</p> 
+            }
+    </div>
+    <div class="mb-3">
+      <label for="empleadOficina" class="form-label">Oficina</label>
+      <input type="text" class="form-control" id="empleadOficina" aria-describedby="oficina"
+       formControlName="office" />
+       @if (oficina.invalid && oficina.touched) {
+              <p>Oficina requerido</p> 
+            }
+    </div>
+    <div class="mb-3">
+      <label for="empleadoSalario" class="form-label">Salario</label>
+      <input type="text" class="form-control" id="empleadoSalario" aria-describedby="salario"
+        formControlName="salary" />
+        @if (salario.invalid && salario.touched) {
+              <p>Salario requerido</p> 
+            }
+    </div>
+
+    <button [disabled]="empleadoForm.invalid"  class="btn btn-primary">Submit</button> <!-- este boton ejecuta el submit -->
+  </form>
+</div>
+
+
+

@@ -1,0 +1,24 @@
+<div class="container mt-5">
+    <div class="text-center mb-4">
+      <h2 class="fw-hold text-primary">Detalle del Empleado</h2>
+
+</div>
+
+
+
+@if(selectEmpleado){
+    <div class="card shadow-lg border-primary mb-3">
+        <div class="card-body">
+            <h4 class="card-title text-success"><i class="bi bi-person-circle me-2"></i>{{selectEmpleado.name}}</h4>
+            <p class="card-text"><strong>Oficina:</strong> {{ selectEmpleado.office }}</p>
+            <p class="card-text"><strong>Cargo:</strong> {{ selectEmpleado.position }}</p>
+            <p class="card-text"><strong>Salario:</strong> ${{ selectEmpleado.salary }}</p>
+        </div>
+    </div>
+}
+@else{
+    <div class="alert alert-warning text-center" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>No hay empleado seleccionado
+    </div>
+}
+

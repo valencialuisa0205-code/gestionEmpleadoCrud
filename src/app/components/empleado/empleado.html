@@ -1,0 +1,60 @@
+<div class="d-flex justify-content-between align-items-center m-5">
+  <h1>Pagina de empleados</h1>
+  <a class="text-reset" routerLink="/empleadocrear">
+    <button class="btn btn-success">Crear</button>
+  </a>
+</div>
+
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <table class="table table-striped table-bordered table-hover">
+        <thead>
+          <!-- etiqueta del encabezado de la tabla -->
+          <tr>
+            <th hidden>Id</th>
+            <th>Nombre</th>
+            <th>Puesto</th>
+            <th>Oficina</th>
+            <th>Salario</th>
+            <th>Opcion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- CORREGIDO: Ahora apunta a la variable que tu TypeScript llena con ChangeDetectorRef -->
+          @for (empleado of empleadoService.empleados; track empleado._id) {
+          <tr>
+            <td hidden>{{ empleado._id }}</td>
+            <td>
+              <a [routerLink]="['/empleadocrear', empleado._id]" class="text-reset">
+                {{ empleado.name }}
+              </a>
+            </td>
+            <td>{{ empleado.position }}</td>
+            <td>{{ empleado.office }}</td>
+            <td>{{ empleado.salary }}</td>
+            <td class="d-flex justify-content-around">
+              <a [routerLink]="['/empleadocrear', empleado._id]" class="btn btn-warning btn-sm text-dark">
+                Actualizar
+              </a>
+              <button class="btn btn-danger btn-sm" (click)="deleteEmpleado(empleado._id)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="text-center text-muted py-3">
+                No hay empleados registrados en el sistema.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+
+
